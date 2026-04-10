@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Untuk Kamu ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    overflow: hidden;
+}
+
+/* Fade */
+.fade {
+    animation: fadeIn 2s;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+h1 {
+    margin-top: 80px;
+    color: white;
+}
+
+/* Tombol */
+button {
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 20px;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+/* Pesan */
+#pesan {
+    margin-top: 30px;
+    font-size: 20px;
+    color: white;
+}
+
+/* Cursor ketik */
+#pesan::after {
+    content: "|";
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%,100% {opacity:1;}
+    50% {opacity:0;}
+}
+
+/* Foto */
+img {
+    width: 200px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px pink;
+    margin-top: 20px;
+}
+
+/* 💖 Love jatuh */
+.love {
+    position: fixed;
+    top: -20px;
+    animation: jatuh linear forwards;
+    pointer-events: none;
+    filter: drop-shadow(0 0 5px pink);
+}
+
+@keyframes jatuh {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1 class="fade">Hai Kamu ❤️</h1>
+
+<img src="foto2.jpeg" class="fade">
+
+<p class="fade">Aku ada sesuatu buat kamu...</p>
+
+<button onclick="mulai()">Klik Aku 💌</button>
+
+<div id="pesan"></div>
+
+<!-- Musik -->
+<audio id="musik" loop>
+    <source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// 💌 Typing effect
+function mulai() {
+    document.getElementById("musik").play();
+
+    let teks = [
+        "Hai kamu yang selalu ada di pikiranku 💖",
+        "Aku gak tau gimana jadinya aku tanpa kamu 🥺",
+        "mungkin aku hanya bisa menatap laptop tanpa memandang",
+        "cantiknya ciptaan Tuhan",
+        "Setiap hari sama kamu itu selalu spesial ✨",
+        "Aku cuma mau bilang...",
+        "I Love you, even if it's just as a friend ❤️"
+    ];
+
+    let i = 0;
+    let j = 0;
+    let pesan = document.getElementById("pesan");
+
+    function ketik() {
+        if (i < teks.length) {
+            if (j < teks[i].length) {
+                pesan.innerHTML += teks[i].charAt(j);
+                j++;
+                setTimeout(ketik, 50);
+            } else {
+                pesan.innerHTML += "<br><br>";
+                i++;
+                j = 0;
+                setTimeout(ketik, 800);
+            }
+        }
+    }
+
+    ketik();
+}
+
+// 💖 Love jatuh
+function buatLove() {
+    let love = document.createElement("div");
+
+    love.innerHTML = ["❤️","💖","💕","💘","💝"][Math.floor(Math.random()*5)];
+    love.classList.add("love");
+
+    love.style.left = Math.random() * 100 + "vw";
+
+    let size = 15 + Math.random() * 25;
+    love.style.fontSize = size + "px";
+
+    let duration = 3 + Math.random() * 3;
+    love.style.animationDuration = duration + "s";
+
+    document.body.appendChild(love);
+
+    setTimeout(() => {
+        love.remove();
+    }, duration * 1000);
+}
+
+// Jalankan terus
+setInterval(buatLove, 400);
+</script>
+
+</body>
+</html>
